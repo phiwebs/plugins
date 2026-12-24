@@ -1,0 +1,10 @@
+node_modules/
+# Build output: the release zip (dist/phiwebs-v<version>.zip) is made by
+# scripts/pack.mjs and never committed. The plugin ships no built code.
+dist/
+.turbo/
+*.tsbuildinfo
+coverage/
+.env
+.env.local
+.env.*.local

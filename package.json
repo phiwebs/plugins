@@ -1,0 +1,11 @@
+{
+  "name": "phiwebs-plugins",
+  "private": true,
+  "scripts": {
+    "pack": "node scripts/pack.mjs",
+    "verify": "node scripts/verify-pack.mjs",
+    "release": "pnpm run pack && pnpm run verify",
+    "clean": "rm -rf dist && mkdir -p dist"
+  },
+  "packageManager": "pnpm@10.27.0"
+}

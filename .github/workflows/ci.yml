@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate plugin.json
+        run: |
+          if [ ! -f .claude-plugin/plugin.json ]; then
+            echo "::error::.claude-plugin/plugin.json not found"
+            exit 1
+          fi
+          cat .claude-plugin/plugin.json | jq -e .name > /dev/null
+          echo "✓ .claude-plugin/plugin.json valid"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Package plugin zip
+        run: node scripts/pack.mjs
+
+      # The plugin ships no code: this checks the zip, the two servers in
+      # .mcp.json and every tool name the skills use, and starts the local
+      # server from npm (@pwfabric/cli) the way a person's client does.
+      - name: Verify packaged plugin
+        run: node scripts/verify-pack.mjs --server

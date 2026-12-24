@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "pwf": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@pwfabric/cli@5.3.1", "mcp"]
+    },
+    "guide": {
+      "type": "http",
+      "url": "https://mcp.phiwebs.com/mcp"
+    }
+  }
+}

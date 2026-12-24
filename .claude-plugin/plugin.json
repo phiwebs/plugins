@@ -1,0 +1,34 @@
+{
+  "name": "phiwebs",
+  "displayName": "PhiWebs",
+  "version": "3.2.3",
+  "description": "The subscriber's door to PhiWebs packs and Guide. Installs licensed packs into your apps (pwf add, outdated, update, licence verify), gives Claude the Guide knowledge service for design and block decisions, and works with the PWFabric CLI on your disk, with skills, a pack reviewer and a health check.",
+  "author": {
+    "name": "PhiMajor Solutions",
+    "url": "https://phiwebs.com"
+  },
+  "homepage": "https://phiwebs.com",
+  "documentationUrl": "https://phiwebs.com/docs/",
+  "privacyPolicyUrl": "https://phiwebs.com/privacy",
+  "termsOfServiceUrl": "https://phiwebs.com/terms",
+  "icon": "./assets/icon.svg",
+  "license": "Apache-2.0",
+  "keywords": [
+    "phiwebs",
+    "pwfabric",
+    "pwpack",
+    "block",
+    "marketplace",
+    "guide",
+    "mcp"
+  ],
+  "network": {
+    "hosts": [
+      "mcp.phiwebs.com",
+      "auth.phiwebs.com",
+      "api.phiwebs.com",
+      "registry.npmjs.org"
+    ]
+  },
+  "mcpServers": "./.mcp.json"
+}
