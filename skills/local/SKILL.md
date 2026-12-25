@@ -12,7 +12,7 @@ description: >
 # Building on disk with `pwf`
 
 PWFabric is the engine PhiWebs apps run on. The plugin's `pwf` server
-(`npx -y @pwfabric/cli@5.3.1 mcp`) does the file work on this
+(`npx -y @pwfabric/cli@5.3.2 mcp`) does the file work on this
 computer. It reaches the network only to download a licensed pack by its id,
 after the person has signed in with `pwf login`. Its instructions give the
 order of work, and each answer names the next step. This skill adds what is
@@ -114,6 +114,11 @@ Findings new in 5.3.0 that an older page can hit:
   `PWF3108 ENTITY_FIELD_RULE`, `PWF6109 FRAME_ORIGIN_UNKNOWN`, `PWF4106
   ACCESS_CREATE_CANNOT_ASSIGN`.
 
+New in 5.3.2, both warnings: `PWF6115 EXPRESSION_NAME_UNKNOWN` (a `{{…}}`
+reads a name nothing on the page provides, often a misspelled source id;
+braces meant as text are written `{{'{{'}}Product}}`) and `PWF5015
+THEME_VALUE_UNSAFE` (a theme value that could end its CSS rule is left out).
+
 ## What the app's files hold
 
 - **Identity**: `pwpack.json` says `"formatVersion": "1.3"` and
@@ -178,9 +183,9 @@ Findings new in 5.3.0 that an older page can hit:
 
 The `pwf` server's tools cover create, describe, add, validate, build and
 pack. The rest are `pwf` commands. Nothing installs a `pwf` binary: run
-them from the project folder as `npx -y @pwfabric/cli@5.3.1 <command>`. The
+them from the project folder as `npx -y @pwfabric/cli@5.3.2 <command>`. The
 short form `pwf <command>` used below works only when the person installed
-the CLI globally (`npm i -g @pwfabric/cli@5.3.1`). Guide writes the short form
+the CLI globally (`npm i -g @pwfabric/cli@5.3.2`). Guide writes the short form
 too: use the `npx` form there as well when `pwf` is not found. In Claude Code run them
 yourself; elsewhere, ask the person to. Run `pwf_validate` after each one that
 writes.
@@ -251,7 +256,7 @@ the CLI keeps its own session.
 `pwf` 5 builds 5.0 folders only. When `pwf_validate` reports
 `RUNTIME_CONTRACT_EXCLUDED`, `LAYOUT_ROOTLESS` or blocks that are gone, the app
 was made with an older engine. Work on a copy, keep the last working build,
-and follow https://github.com/pwfabric/pwfabric/blob/v5.3.1/MIGRATION-5.md.
+and follow https://github.com/pwfabric/pwfabric/blob/v5.3.2/MIGRATION-5.md.
 The usual changes: `"runtime": "5"` in `pwpack.json`; every pinned pack
 moved to its 5.0 version; `repeater` becomes `repeat`; the navbar's
 call-to-action is a button child; `money`, `copy-button`, `otp-input` and
@@ -264,7 +269,7 @@ The tools never start a server. In Claude Code, start the dev server in the
 background from the project folder and give the person the address:
 
 ```bash
-npx -y @pwfabric/cli@5.3.1 dev        # or `pwf dev` when pwf is installed
+npx -y @pwfabric/cli@5.3.2 dev        # or `pwf dev` when pwf is installed
 ```
 
 It serves http://127.0.0.1:4600, rebuilds on every change and shows build

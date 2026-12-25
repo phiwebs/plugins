@@ -10,7 +10,7 @@ the servers directly (see [CONNECTORS.md](CONNECTORS.md)).
 
 1. **Registers two servers:**
    - `pwf`, the PWFabric CLI's local server
-     (`npx -y @pwfabric/cli@5.3.1 mcp`). It creates, checks,
+     (`npx -y @pwfabric/cli@5.3.2 mcp`). It creates, checks,
      builds and packs apps and packs on your disk.
    - `guide`, the Guide server (`https://mcp.phiwebs.com/mcp`), served by the
      PhiWebs market. It answers with design and block knowledge and never
@@ -72,15 +72,15 @@ and whether Guide is connected and authorised.
 
 ### Which CLI version
 
-`.mcp.json` pins `@pwfabric/cli@5.3.1`, which ships foundation 4.4.1. The
+`.mcp.json` pins `@pwfabric/cli@5.3.2`, which ships foundation 4.4.2. The
 licensed packs released for it are widgets 6.2.0 and themes 2.3.0. It creates
 and builds PWFabric 5 apps and packs; an app made with 4.x has to be moved first
-([how](https://github.com/pwfabric/pwfabric/blob/v5.3.1/MIGRATION-5.md)). The
+([how](https://github.com/pwfabric/pwfabric/blob/v5.3.2/MIGRATION-5.md)). The
 pin moves with each release; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## What it runs and what it sends
 
-- **Runs:** only the local server, `npx -y @pwfabric/cli@5.3.1 mcp`,
+- **Runs:** only the local server, `npx -y @pwfabric/cli@5.3.2 mcp`,
   at the exact version written in `.mcp.json`. The plugin has no hooks and no
   code of its own.
 - **Local server:** reads and writes only inside the project folder each tool

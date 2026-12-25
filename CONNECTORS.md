@@ -6,7 +6,7 @@ enough for any MCP client. The plugin adds skills and an agent on top.
 
 | Server | Kind | What it needs | What it gives |
 | --- | --- | --- | --- |
-| `pwf` | local (stdio): `npx -y @pwfabric/cli@5.3.1 mcp` | Node 22 or later. No account to create and build an app; a licensed pack is added after `pwf login` | `pwf_*` tools for apps and packs on disk |
+| `pwf` | local (stdio): `npx -y @pwfabric/cli@5.3.2 mcp` | Node 22 or later. No account to create and build an app; a licensed pack is added after `pwf login` | `pwf_*` tools for apps and packs on disk |
 | `guide` | remote (Streamable HTTP): `https://mcp.phiwebs.com/mcp` | A PhiWebs account. You sign in (OAuth) when you connect; how much it answers depends on the organisation's plan | `guide_*` tools: design and block knowledge, read-only |
 
 ## Without the plugin
@@ -37,12 +37,12 @@ registration, PKCE), so there is no key to paste.
 ```json
 {
   "mcpServers": {
-    "pwf": { "command": "npx", "args": ["-y", "@pwfabric/cli@5.3.1", "mcp"] }
+    "pwf": { "command": "npx", "args": ["-y", "@pwfabric/cli@5.3.2", "mcp"] }
   }
 }
 ```
 
-- Claude Code: `claude mcp add pwf -- npx -y @pwfabric/cli@5.3.1 mcp`
+- Claude Code: `claude mcp add pwf -- npx -y @pwfabric/cli@5.3.2 mcp`
 
 How to sign in, and what each server needs: see the README ("Sign in") and the
 `doctor` skill.

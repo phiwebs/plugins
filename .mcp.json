@@ -3,7 +3,7 @@
     "pwf": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@pwfabric/cli@5.3.1", "mcp"]
+      "args": ["-y", "@pwfabric/cli@5.3.2", "mcp"]
     },
     "guide": {
       "type": "http",
