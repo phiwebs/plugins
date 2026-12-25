@@ -1,7 +1,7 @@
 {
   "name": "phiwebs",
   "displayName": "PhiWebs",
-  "version": "3.2.3",
+  "version": "3.2.4",
   "description": "The subscriber's door to PhiWebs packs and Guide. Installs licensed packs into your apps (pwf add, outdated, update, licence verify), gives Claude the Guide knowledge service for design and block decisions, and works with the PWFabric CLI on your disk, with skills, a pack reviewer and a health check.",
   "author": {
     "name": "PhiMajor Solutions",

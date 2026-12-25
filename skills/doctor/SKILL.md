@@ -6,7 +6,7 @@ description: >
   each. Use when the user asks to check or diagnose the PhiWebs plugin, a
   guide_* tool is refused or missing, pwf login or pwf add does not work, or
   they ask whether pwf is signed in.
-allowed-tools: mcp__plugin_phiwebs_guide__guide_process, Bash(npx -y @pwfabric/cli@5.3.1 --version), Bash(npx -y @pwfabric/cli@5.3.1 whoami), Bash(pwf --version), Bash(pwf whoami), Bash(node --version)
+allowed-tools: mcp__plugin_phiwebs_guide__guide_process, Bash(npx -y @pwfabric/cli@5.3.2 --version), Bash(npx -y @pwfabric/cli@5.3.2 whoami), Bash(pwf --version), Bash(pwf whoami), Bash(node --version)
 ---
 
 Run the check now, without asking for confirmation. Check the plugin's two
@@ -21,10 +21,10 @@ probe, carry on past a failure, and report each.
    or later (`node --version`) and npm access the first time. Restart Claude
    after fixing that.
 2. **CLI version** (where there is a shell): run `pwf --version`, or
-   `npx -y @pwfabric/cli@5.3.1 --version` when `pwf` is not installed. The
+   `npx -y @pwfabric/cli@5.3.2 --version` when `pwf` is not installed. The
    plugin's server uses the version pinned in `.mcp.json`. An installed `pwf`
    of another major (4.x) is a `!`: it does not build the 5.0 apps the server
-   makes. The fix is `npm i -g @pwfabric/cli@5.3.1`.
+   makes. The fix is `npm i -g @pwfabric/cli@5.3.2`.
 3. **Signed in.** Run `pwf whoami` (or the `npx` form). It prints the e-mail
    and organisation, or exits 1 when nobody is signed in. Report **signed in
    as ... (organisation)** or **not signed in**. Not being signed in is a `!`
