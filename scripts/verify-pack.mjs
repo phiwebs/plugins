@@ -364,6 +364,10 @@ record(marks.length === 0 ? 'PASS' : 'FAIL', 'no skill runs a command when it lo
 // skill writes no made-up one.
 const samples = entries.filter((e) => /^(skills|agents|commands)\/.+\.md$/.test(e.name) && /https?:\/\/[\w.-]*example\.(com|org|net)/i.test(e.data.toString('utf8')))
 record(samples.length === 0 ? 'PASS' : 'FAIL', 'no sample address in a skill or agent', samples.map((e) => e.name).join(', '))
+// "pass" before a backtick, a dollar sign or a quote reads as the pass password
+// manager being asked for a secret. Write "set" or "give".
+const passes = entries.filter((e) => /\.md$/.test(e.name) && /\bpass\s+[`$"']/.test(e.data.toString('utf8')))
+record(passes.length === 0 ? 'PASS' : 'FAIL', 'no text reads as a call to the pass password manager', passes.map((e) => e.name).join(', '))
 
 // ─── Copy rules: words the plugin's text never uses ─────────────────────────
 
