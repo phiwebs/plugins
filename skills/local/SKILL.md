@@ -243,6 +243,16 @@ larger piece of work and offer `pwf update` when a pack is behind; read what
 the update reports (removed blocks or props, the changelog) to the person
 before you rely on the new version, and run `pwf_validate` after it.
 
+When `pwf` is not signed in but Guide is connected, the `guide` server can do
+the same: `market_licences` says which packs the organisation may use, and
+`market_download {pack, project_id}` gives a link that lasts five minutes.
+`project_id` is `projectId` in the app's `pwpack.json`, exactly as written
+there. Save the file, compare its sha256 with the answer, then
+`pwf add <file>`. Do not show or store the link. The download is recorded for
+that project. Set `confirm_binding` only when a refusal asks for it and the
+person has agreed: it ties an app licence to this one project for good.
+`market_search` lists what the market has; use it when the person asks.
+
 Refusals come with the fix; relay them in plain words. `NOT_ENTITLED` ("this
 organisation has no licence for the pack"; the fix says to get one at
 https://phiwebs.com, a subscription or a one-off purchase). `NOT_FOUND`

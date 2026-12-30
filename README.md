@@ -1,20 +1,34 @@
 # PhiWebs plugin
 
-**The subscriber's door to PhiWebs packs and Guide.** PhiWebs sells packs
-(blocks and themes for PWFabric apps) with a licence and a yearly
-maintenance plan. You build your apps on your own disk with the PWFabric
-command line, `pwf`, install the packs your licence covers, and ask **Guide**,
-PhiWebs' knowledge service, for design and block decisions. This plugin puts
-both in one install and adds the workflow around them. Any MCP client can use
-the servers directly (see [CONNECTORS.md](CONNECTORS.md)).
+**Build web apps on your own computer with Claude and PWFabric.** Say what the
+app must do. Claude creates the project, writes the pages, checks and builds
+them with the PWFabric command line, `pwf`, and asks **Guide**, PhiWebs'
+knowledge service, how to make parts such as booking, orders, approvals and
+accounts. The app stays on your disk.
+
+Things to ask for:
+
+- "Build a booking site for a small hair salon, where nobody can take a time
+  that is already taken."
+- "Make an internal page where staff ask for leave and a manager approves it
+  with a reason."
+- "Check the app in this folder and fix what the validator reports."
+- "Review my pack before I share it."
+
+You can create and build an app without an account. Guide needs a PhiWebs
+account; every plan includes its basic level. The packs PhiWebs sells (more
+blocks and themes) need a licence, and this plugin installs the ones your
+organisation has. Any MCP client can use the two servers directly (see
+[CONNECTORS.md](CONNECTORS.md)).
 
 1. **Registers two servers:**
    - `pwf`, the PWFabric CLI's local server
      (`npx -y @pwfabric/cli@5.4.0 mcp`). It creates, checks,
      builds and packs apps and packs on your disk.
    - `guide`, the Guide server (`https://mcp.phiwebs.com/mcp`), served by the
-     PhiWebs market. It answers with design and block knowledge and never
-     touches your files.
+     PhiWebs market. It answers with design and block knowledge, searches the
+     market and links to the packs you are licensed for. It never touches your
+     files.
 2. **Adds workflow on top:** skills for building locally with Guide, for
    installing and updating licensed packs, and for checking your setup
    (`/phiwebs:doctor`), plus an agent that reviews a pack before it is packed.
@@ -24,7 +38,7 @@ the servers directly (see [CONNECTORS.md](CONNECTORS.md)).
 | Component | What it is |
 | --- | --- |
 | **`pwf` server** (local, stdio) | `pwf_create_app`, `pwf_create_pack`, `pwf_describe_project`, `pwf_describe_block`, `pwf_add_pack`, `pwf_add_block`, `pwf_add_connection`, `pwf_validate`, `pwf_build`, `pwf_pack` |
-| **`guide` server** (remote, OAuth) | `guide_process`, `guide_plan`, `guide_design`, `guide_example`, `guide_block`, `guide_data`, `guide_check`, `guide_search`, `guide_unit` (read-only knowledge) |
+| **`guide` server** (remote, OAuth) | `guide_process`, `guide_plan`, `guide_design`, `guide_example`, `guide_block`, `guide_data`, `guide_check`, `guide_search`, `guide_unit` (read-only knowledge) · `market_search`, `market_licences` (read-only) · `market_download` (a short-lived link to a licensed pack; PhiWebs records the download for the project) |
 | **3 skills** | `local` builds on disk with `pwf` and Guide, installs and updates licensed packs · `authoring` covers blocks and packs · `doctor` checks both servers and your sign-in (`/phiwebs:doctor`) |
 | **1 agent** | `block-reviewer` reviews a pack folder before it is packed |
 
@@ -39,7 +53,7 @@ from npm the first time it starts the server.
 - **From a zip, for one session:** make it from a clone of this repository
   (`node scripts/pack.mjs` writes `dist/phiwebs-v<version>.zip`), then
   `claude --plugin-dir dist/phiwebs-v<version>.zip`
-- **Claude Desktop / Cowork:** Customize → **Plugins** → "Add plugins" →
+- **Claude Desktop / Cowork, from a zip:** Customize → **Plugins** → "Add plugins" →
   **Upload a file** → choose that zip
 
 The first start downloads the CLI and can take a minute. If the `pwf_*` tools
@@ -97,7 +111,10 @@ pin moves with each release; see [CONTRIBUTING.md](CONTRIBUTING.md).
   (the pack market) and `registry.npmjs.org` (the CLI).
 - **Guide:** your client talks to `https://mcp.phiwebs.com/mcp` with the OAuth
   access you approved. The questions and design briefs you send are processed
-  by PhiWebs under its [privacy notice](https://phiwebs.com/privacy).
+  by PhiWebs under its [privacy notice](https://phiwebs.com/privacy/). PhiWebs
+  does not store the text of a question; it keeps the tool used, the matched
+  terms and the entries returned for 90 days. `market_download` also sends the
+  app's project id.
 - **No telemetry.** The plugin collects nothing about you or your use of it.
 - **Updating:** a new CLI release reaches you with a new plugin version,
   because the CLI version is pinned.
@@ -108,6 +125,11 @@ pin moves with each release; see [CONTRIBUTING.md](CONTRIBUTING.md).
 run on, and `pwf` ([pwfabric.com/cli](https://pwfabric.com/cli)) is its
 command line, which is also the local server. PhiWebs does not host your apps:
 `pwf build` writes the built app to a folder you take from there.
+
+## Help
+
+Setup: [phiwebs.com/docs/guide](https://phiwebs.com/docs/guide/). Support:
+support@phiwebs.com. Security reports: security@phiwebs.com.
 
 ## Contributing
 

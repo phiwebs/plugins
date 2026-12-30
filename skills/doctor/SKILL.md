@@ -51,9 +51,10 @@ probe, carry on past a failure, and report each.
      the organisation down; wait a minute between calls. "This part of the
      Guide is in the paid plans" is not a fault: Guide works at its basic
      level. Say which; do not retry.
-5. **Which tools.** List the `guide_*` tools you can see. Expected:
+5. **Which tools.** List the `guide_*` and `market_*` tools you can see. Expected:
    `guide_process`, `guide_plan`, `guide_design`, `guide_example`,
-   `guide_block`, `guide_data`, `guide_check`, `guide_search`, `guide_unit`.
+   `guide_block`, `guide_data`, `guide_check`, `guide_search`, `guide_unit`,
+   `market_search`, `market_licences`, `market_download`.
    Name any that are missing. Do not call the others to test them.
 
 ## Report

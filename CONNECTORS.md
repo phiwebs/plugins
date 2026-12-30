@@ -7,7 +7,7 @@ enough for any MCP client. The plugin adds skills and an agent on top.
 | Server | Kind | What it needs | What it gives |
 | --- | --- | --- | --- |
 | `pwf` | local (stdio): `npx -y @pwfabric/cli@5.4.0 mcp` | Node 22 or later. No account to create and build an app; a licensed pack is added after `pwf login` | `pwf_*` tools for apps and packs on disk |
-| `guide` | remote (Streamable HTTP): `https://mcp.phiwebs.com/mcp` | A PhiWebs account. You sign in (OAuth) when you connect; how much it answers depends on the organisation's plan | `guide_*` tools: design and block knowledge, read-only |
+| `guide` | remote (Streamable HTTP): `https://mcp.phiwebs.com/mcp` | A PhiWebs account. You sign in (OAuth) when you connect; how much it answers depends on the organisation's plan | `guide_*` tools: design and block knowledge, read-only. `market_search` and `market_licences`: the market's catalogue and your licences, read-only. `market_download`: a short-lived link to a licensed pack; the download is recorded for the project |
 
 ## Without the plugin
 
