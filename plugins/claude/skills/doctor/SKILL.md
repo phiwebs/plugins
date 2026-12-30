@@ -21,11 +21,11 @@ probe, carry on past a failure, and report each.
 2. **CLI version** (where there is a shell): run `pwf --version`, or
    `npx -y @pwfabric/cli@5.5.0 --version` when `pwf` is not installed. The
    plugin's server uses the version pinned in `.mcp.json`. An installed `pwf`
-   of another major (4.x) is a `!`: it does not build the 5.0 apps the server
+   of another major (4.x) is a `⚠`: it does not build the 5.0 apps the server
    makes. The fix is `npm i -g @pwfabric/cli@5.5.0`.
 3. **Signed in.** Run `pwf whoami` (or the `npx` form). It prints the e-mail
    and organisation, or exits 1 when nobody is signed in. Report **signed in
-   as ... (organisation)** or **not signed in**. Not being signed in is a `!`
+   as ... (organisation)** or **not signed in**. Not being signed in is a `⚠`
    when the person wants to add or update licensed packs, and information
    otherwise: creating an app needs no sign-in. To sign in, the person runs `pwf login` in a terminal; it opens
    the browser. A session made by an earlier CLI is not read: sign in again.
@@ -61,8 +61,8 @@ probe, carry on past a failure, and report each.
   as an old CLI or no sign-in), or **FAIL** (the local server does not start,
   or the person needs Guide and it is not connected).
 - Two groups, **Local pwf** and **Guide**, one line per check:
-  `✓ / ! / ✗ / ·  <check> — <detail>` (`·` for information).
-- A short **What to do** for each `!` and `✗`.
+  `✓ / ⚠ / ✗ / ·  <check> — <detail>` (`·` for information).
+- A short **What to do** for each `⚠` and `✗`.
 
 ## Connecting Guide
 
