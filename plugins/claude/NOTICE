@@ -1,0 +1,15 @@
+PhiWebs plugins
+Copyright (c) 2026 PhiMajor Solutions
+
+This product includes software developed at PhiMajor Solutions.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The plugin contains no third-party code. Its local server is the PWFabric
+command line (@pwfabric/cli, Apache License 2.0), which Claude fetches from
+npm when the plugin starts it; it is not bundled here. npm fetches with it the
+PWFabric engine packages (@pwfabric/core, @pwfabric/runtime, @pwfabric/runner
+and @pwfabric/compiler), which are under the Business Source License 1.1:
+https://pwfabric.com/licence
+
+The licence grants no right to the PhiWebs and PWFabric names and logos
+(Apache License 2.0, section 6).

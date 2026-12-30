@@ -3,8 +3,8 @@ import { readFile } from 'node:fs/promises'
 import { join, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-// Packs the plugin into dist/phiwebs-v<version>.zip: the plugin files,
-// nothing else. The plugin ships no code of its own: both servers it registers
+// Packs the Claude plugin (plugins/claude) into dist/phiwebs-v<version>.zip:
+// the plugin files, nothing else. The plugin ships no code of its own: both servers it registers
 // in .mcp.json come from elsewhere (npm and a hosted endpoint).
 // Cross-platform: uses pure-Node ZIP writer (no `zip` CLI dependency).
 
@@ -151,8 +151,9 @@ function collectFiles(repoRoot, entryPath) {
 // ─── Main ─────────────────────────────────────────────────────────────────────
 
 const repoRoot = join(fileURLToPath(import.meta.url), '..', '..')
+const pluginRoot = join(repoRoot, 'plugins', 'claude')
 
-const { version } = JSON.parse(readFileSync(join(repoRoot, '.claude-plugin', 'plugin.json'), 'utf8'))
+const { version } = JSON.parse(readFileSync(join(pluginRoot, '.claude-plugin', 'plugin.json'), 'utf8'))
 // Claude plugin upload (Desktop/Cowork "Upload a file" + org marketplaces) only
 // accepts the `.zip` extension — `.plugin` is rejected ("Only .zip files are
 // accepted", anthropics/claude-code#40414). Must be a valid zip, < 50 MB.
@@ -172,7 +173,7 @@ const INCLUDE_PATHS = [
 ]
 
 mkdirSync(join(repoRoot, 'dist'), { recursive: true })
-const files = INCLUDE_PATHS.flatMap((p) => collectFiles(repoRoot, p))
+const files = INCLUDE_PATHS.flatMap((p) => collectFiles(pluginRoot, p))
 
 await writeZip(out, files)
 console.log(`Packed: ${out}  (${files.length} files)`)

@@ -1,6 +1,13 @@
 # Contributing
 
-The plugin ships no code of its own: it is a manifest, the two servers in
+Each plugin is a folder under `plugins/` that is complete alone: it is installed
+without the rest of the repository, so it has its own README, LICENSE and
+NOTICE and links to nothing outside it by a relative path. The Claude plugin is
+`plugins/claude`; the paths below are inside that folder, and the commands run
+in the root of the repository. The root holds the marketplace file
+(`.claude-plugin/marketplace.json`), which points at the folder.
+
+The Claude plugin ships no code of its own: it is a manifest, the two servers in
 `.mcp.json`, skills, an agent and docs. Its version lives in one place,
 `.claude-plugin/plugin.json`.
 
