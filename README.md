@@ -112,9 +112,10 @@ pin moves with each release; see [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Guide:** your client talks to `https://mcp.phiwebs.com/mcp` with the OAuth
   access you approved. The questions and design briefs you send are processed
   by PhiWebs under its [privacy notice](https://phiwebs.com/privacy/). PhiWebs
-  does not store the text of a question; it keeps the tool used, the matched
-  terms and the entries returned for 90 days. `market_download` also sends the
-  app's project id.
+  does not store the text of a question. For each call it keeps your
+  organisation, the tool used, the matched terms, the entries returned and the
+  time for 90 days, and it counts the calls of each month. `market_download`
+  also sends the app's project id; the download is kept as a licence record.
 - **No telemetry.** The plugin collects nothing about you or your use of it.
 - **Updating:** a new CLI release reaches you with a new plugin version,
   because the CLI version is pinned.
