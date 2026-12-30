@@ -21,12 +21,13 @@ jobs:
 
       - name: Validate plugin.json
         run: |
-          if [ ! -f .claude-plugin/plugin.json ]; then
-            echo "::error::.claude-plugin/plugin.json not found"
+          manifest=plugins/claude/.claude-plugin/plugin.json
+          if [ ! -f "$manifest" ]; then
+            echo "::error::$manifest not found"
             exit 1
           fi
-          cat .claude-plugin/plugin.json | jq -e .name > /dev/null
-          echo "✓ .claude-plugin/plugin.json valid"
+          jq -e .name "$manifest" > /dev/null
+          echo "✓ $manifest valid"
 
       - uses: actions/setup-node@v4
         with:

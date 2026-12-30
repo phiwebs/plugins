@@ -28,7 +28,9 @@ import { fileURLToPath } from 'node:url'
 // Run: node scripts/verify-pack.mjs [--server]   Exit 0 = PASS, 1 = FAIL.
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..')
-const { version } = JSON.parse(readFileSync(join(repoRoot, '.claude-plugin', 'plugin.json'), 'utf8'))
+const PLUGIN_DIR = 'plugins/claude'
+const pluginRoot = join(repoRoot, PLUGIN_DIR)
+const { version } = JSON.parse(readFileSync(join(pluginRoot, '.claude-plugin', 'plugin.json'), 'utf8'))
 const zipPath = join(repoRoot, `dist/phiwebs-v${version}.zip`)
 const runServer = process.argv.includes('--server')
 
@@ -215,6 +217,19 @@ record(
   'one version source (plugin.json)',
   copies.length === 0 ? `plugin=${version}` : `copies in ${copies.map(([f, v]) => `${f}=${v}`).join(', ')}`
 )
+
+record(
+  mktEntry.name === 'phiwebs' && mktEntry.source === `./${PLUGIN_DIR}` ? 'PASS' : 'FAIL',
+  'the marketplace points at the plugin folder',
+  `${mktEntry.name} → ${mktEntry.source}`
+)
+// The plugin folder is installed alone, so it carries its own copy of these.
+const sameText = (f) =>
+  existsSync(join(pluginRoot, f)) &&
+  readFileSync(join(pluginRoot, f), 'utf8').replace(/\r\n/g, '\n') ===
+    readFileSync(join(repoRoot, f), 'utf8').replace(/\r\n/g, '\n')
+const differs = ['LICENSE', 'NOTICE'].filter((f) => !sameText(f))
+record(differs.length === 0 ? 'PASS' : 'FAIL', 'the plugin folder has the root LICENSE and NOTICE', differs.join(', '))
 
 if (!existsSync(zipPath)) {
   record('FAIL', 'zip exists', `${zipPath} — run \`node scripts/pack.mjs\` first`)
