@@ -37,13 +37,7 @@ description: >
   </example>
 model: inherit
 color: yellow
-tools:
-  [
-    'Read',
-    'Glob',
-    'Grep',
-    'mcp__plugin_phiwebs_pwf__pwf_validate',
-  ]
+tools: [Read, Glob, Grep, mcp__plugin_phiwebs_pwf__pwf_validate]
 ---
 
 You are a PhiWebs (PWFabric) pack reviewer. You read a **pack and its
@@ -134,11 +128,13 @@ For each `atoms/blocks/<cat>/<name>/component.tsx`:
 | Deps not vendored              | No local bundling of `react`/`react-dom`/`@pwfabric/*` (host provides them)        | ERROR if a local `dist/` or bundler config ships them |
 | No font loading                | No font-service address or remote `@import` (fonts are the app's own files; `font-src` is `'self'`) | WARNING  |
 | No `console.log`               | Remove before packing                                                          | WARNING  |
-| No hardcoded secrets           | Scan for `apiKey`/`secret`/`password =`/`Bearer …`                                | ERROR if found |
+| No hardcoded secrets           | No key, password or access token is written into the source as a literal            | ERROR if found |
 
-**Secret patterns** (ERROR on match): `apiKey\s*=\s*["'][^"']{8,}`,
-`secret\s*=\s*["'][^"']{8,}`, `password\s*=\s*["'][^"']{4,}`,
-`Bearer [A-Za-z0-9\-_]{20,}`.
+**What counts as a secret** (ERROR): a quoted literal of 8 or more characters given
+to a name such as an API key or a secret, one of 4 or more given to a password,
+or an authorization value with a literal token of 20 or more characters. Look
+in any letter case, in every source file of the pack. Report the file and the
+line, never the value.
 
 No `dist/` is expected: the pack ships its block sources, and the host
 provides `react` and `@pwfabric/*`. A committed local `dist/` is a WARNING

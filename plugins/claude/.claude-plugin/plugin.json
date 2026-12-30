@@ -1,7 +1,7 @@
 {
   "name": "phiwebs",
   "displayName": "PhiWebs",
-  "version": "3.2.7",
+  "version": "3.2.8",
   "description": "Build web apps on your own computer with PWFabric. Claude creates, checks and builds the app with the PWFabric command line, and asks PhiWebs Guide for worked parts such as booking, orders and approvals. Includes skills for apps, blocks and licensed packs, a pack reviewer and a setup check.",
   "author": {
     "name": "PhiMajor Solutions",
@@ -24,13 +24,5 @@
     "guide",
     "mcp"
   ],
-  "network": {
-    "hosts": [
-      "mcp.phiwebs.com",
-      "auth.phiwebs.com",
-      "api.phiwebs.com",
-      "registry.npmjs.org"
-    ]
-  },
   "mcpServers": "./.mcp.json"
 }

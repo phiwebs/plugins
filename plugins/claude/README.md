@@ -107,9 +107,8 @@ pin moves with each release; see
   `pwf licence verify` works offline once it has the licence key;
   `pwf font add` and `pwf media add` fetch only what you name: an npm
   package (`registry.npmjs.org`) or an `https://` address.
-- **Hosts it declares** (`network.hosts` in `.claude-plugin/plugin.json`):
-  `mcp.phiwebs.com` (Guide), `auth.phiwebs.com` (sign-in), `api.phiwebs.com`
-  (the pack market) and `registry.npmjs.org` (the CLI).
+- **Hosts it reaches:** `mcp.phiwebs.com` (Guide), `auth.phiwebs.com` (sign-in),
+  `api.phiwebs.com` (the pack market) and `registry.npmjs.org` (the CLI).
 - **Guide:** your client talks to `https://mcp.phiwebs.com/mcp` with the OAuth
   access you approved. The questions and design briefs you send are processed
   by PhiWebs under its [privacy notice](https://phiwebs.com/privacy/). PhiWebs
