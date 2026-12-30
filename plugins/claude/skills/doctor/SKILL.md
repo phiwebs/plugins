@@ -6,11 +6,9 @@ description: >
   each. Use when the user asks to check or diagnose the PhiWebs plugin, a
   guide_* tool is refused or missing, pwf login or pwf add does not work, or
   they ask whether pwf is signed in.
-allowed-tools: mcp__plugin_phiwebs_guide__guide_process, Bash(npx -y @pwfabric/cli@5.4.0 --version), Bash(npx -y @pwfabric/cli@5.4.0 whoami), Bash(pwf --version), Bash(pwf whoami), Bash(node --version)
 ---
 
-Run the check now, without asking for confirmation. Check the plugin's two
-servers and report on each **separately**. One works without the other: the
+Run the check now. Check the plugin's two servers and report on each **separately**. One works without the other: the
 local `pwf` server works on files, and Guide is knowledge only. Run every
 probe, carry on past a failure, and report each.
 

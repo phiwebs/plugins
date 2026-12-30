@@ -324,6 +324,39 @@ for (const e of docs) {
 record(unknownServer.size === 0 ? 'PASS' : 'FAIL', 'every named tool belongs to a registered server', [...unknownServer].join('; '))
 record(retired.size === 0 ? 'PASS' : 'FAIL', 'no retired tool is named', [...retired].join('; '))
 
+// ─── What Claude's plugin directory accepts ─────────────────────────────────
+
+// Skills and commands may pre-approve only plain file reading.
+const PLAIN_TOOLS = ['Read', 'Grep', 'Glob', 'LS']
+// The plugin.json fields in use; the directory refuses fields it does not know.
+const MANIFEST_FIELDS = [
+  'name', 'displayName', 'version', 'description', 'author', 'homepage', 'repository', 'license', 'keywords',
+  'documentationUrl', 'supportUrl', 'privacyPolicyUrl', 'termsOfServiceUrl', 'icon', 'mcpServers',
+]
+const manifest = JSON.parse(entries.find((e) => e.name === '.claude-plugin/plugin.json').data.toString('utf8'))
+const extraFields = Object.keys(manifest).filter((k) => !MANIFEST_FIELDS.includes(k))
+record(extraFields.length === 0 ? 'PASS' : 'FAIL', 'plugin.json has only listed fields', extraFields.join(', '))
+const preApproved = new Set()
+const untidy = new Set()
+for (const e of entries.filter((e) => /^(skills|agents|commands)\/.+\.md$/.test(e.name))) {
+  const front = /^---\r?\n([\s\S]*?)\r?\n---/.exec(e.data.toString('utf8'))?.[1] ?? ''
+  const lines = front.split(/\r?\n/)
+  if (!/^agents\//.test(e.name)) {
+    const at = lines.findIndex((l) => /^allowed-?tools:/i.test(l))
+    if (at >= 0) {
+      const next = lines.findIndex((l, i) => i > at && /^\S/.test(l) && !l.startsWith('-'))
+      const value = lines.slice(at, next < 0 ? undefined : next).join('\n').replace(/^[^:]+:/, '')
+      for (const t of value.split(/[\s,[\]'"]+/).filter((t) => t && t !== '-')) {
+        if (!PLAIN_TOOLS.includes(t)) preApproved.add(`${e.name}: ${t}`)
+      }
+    }
+  }
+  // Plain lines only: no tabs, no trailing spaces, a [list] on one line.
+  if (!front || lines.some((l) => /\t| $/.test(l) || /^\s*[[\]]/.test(l))) untidy.add(e.name)
+}
+record(preApproved.size === 0 ? 'PASS' : 'FAIL', 'skills pre-approve only Read, Grep, Glob, LS', [...preApproved].join('; '))
+record(untidy.size === 0 ? 'PASS' : 'FAIL', 'front matter is plain lines', [...untidy].join(', '))
+
 // ─── Copy rules: words the plugin's text never uses ─────────────────────────
 
 const BANNED = [/free plan/i, /lifetime/i, /unlimited/i, /open[- ]source/i, /risk-free/i, /\bstudio\b/i, /\bcredits?\b/i]
