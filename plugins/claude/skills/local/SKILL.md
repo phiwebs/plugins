@@ -12,7 +12,7 @@ description: >
 # Building on disk with `pwf`
 
 PWFabric is the engine PhiWebs apps run on. The plugin's `pwf` server
-(`npx -y @pwfabric/cli@5.4.0 mcp`) does the file work on this
+(`npx -y @pwfabric/cli@5.5.0 mcp`) does the file work on this
 computer. It reaches the network only to download a licensed pack by its id,
 after the person has signed in with `pwf login`. Its instructions give the
 order of work, and each answer names the next step. This skill adds what is
@@ -188,9 +188,9 @@ THEME_VALUE_UNSAFE` (a theme value that could end its CSS rule is left out).
 
 The `pwf` server's tools cover create, describe, add, validate, build and
 pack. The rest are `pwf` commands. Nothing installs a `pwf` binary: run
-them from the project folder as `npx -y @pwfabric/cli@5.4.0 <command>`. The
+them from the project folder as `npx -y @pwfabric/cli@5.5.0 <command>`. The
 short form `pwf <command>` used below works only when the person installed
-the CLI globally (`npm i -g @pwfabric/cli@5.4.0`). Guide writes the short form
+the CLI globally (`npm i -g @pwfabric/cli@5.5.0`). Guide writes the short form
 too: use the `npx` form there as well when `pwf` is not found. In Claude Code run them
 yourself; elsewhere, ask the person to. Run `pwf_validate` after each one that
 writes.
@@ -209,6 +209,7 @@ pwf doctor                         # runtime, pinned packs, routing, languages, 
 pwf check                          # on a build: broken links and page weight (--hydration with Playwright)
 pwf check --links                  # links only; a link to a file the build lacks (/feed.xml) is listed apart, as one the server must answer, not a failure
 pwf compare ./old-build ./new-build                   # addresses the new build lost
+pwf archive                        # the built app as one <name>-<version>.pwapp file to deliver; run pwf build first
 pwf shoot --widths 390,1440 --theme light,dark        # full-page screenshots of a build (needs Playwright)
 ```
 
@@ -271,7 +272,7 @@ the CLI keeps its own session.
 `pwf` 5 builds 5.0 folders only. When `pwf_validate` reports
 `RUNTIME_CONTRACT_EXCLUDED`, `LAYOUT_ROOTLESS` or blocks that are gone, the app
 was made with an older engine. Work on a copy, keep the last working build,
-and follow https://github.com/pwfabric/pwfabric/blob/v5.4.0/MIGRATION-5.md.
+and follow https://github.com/pwfabric/pwfabric/blob/v5.5.0/MIGRATION-5.md.
 The usual changes: `"runtime": "5"` in `pwpack.json`; every pinned pack
 moved to its 5.0 version; `repeater` becomes `repeat`; the navbar's
 call-to-action is a button child; `money`, `copy-button`, `otp-input` and
@@ -284,7 +285,7 @@ The tools never start a server. In Claude Code, start the dev server in the
 background from the project folder and give the person the address:
 
 ```bash
-npx -y @pwfabric/cli@5.4.0 dev        # or `pwf dev` when pwf is installed
+npx -y @pwfabric/cli@5.5.0 dev        # or `pwf dev` when pwf is installed
 ```
 
 It serves http://127.0.0.1:4600, rebuilds on every change and shows build
@@ -294,8 +295,12 @@ run it.
 
 ## Output
 
-`pwf_build` writes the built app to its output folder. What the person does
-with that folder is their own choice; PhiWebs does not host customer apps and
+`pwf_build` writes the built app to its output folder. To hand it over as one
+file, run `pwf archive` after the build: it writes a `.pwapp`, which `pwf run`
+opens, and prints its size and SHA-256. It builds nothing itself:
+`OUTPUT_MISSING` means there is no build yet, and `OUTPUT_INCOMPLETE` that the
+build lacks a file or was changed, so build again. What the person does
+with the folder or the file is their own choice; PhiWebs does not host customer apps and
 nothing here sends an app anywhere.
 
 ## Notes

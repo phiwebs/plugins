@@ -356,6 +356,10 @@ for (const e of entries.filter((e) => /^(skills|agents|commands)\/.+\.md$/.test(
 }
 record(preApproved.size === 0 ? 'PASS' : 'FAIL', 'skills pre-approve only Read, Grep, Glob, LS', [...preApproved].join('; '))
 record(untidy.size === 0 ? 'PASS' : 'FAIL', 'front matter is plain lines', [...untidy].join(', '))
+// An exclamation mark before a backtick marks a command that runs when a skill
+// loads. The plugin has none, so the pair is not written for anything else.
+const marks = entries.filter((e) => /^(skills|agents|commands)\/.+\.md$/.test(e.name) && e.data.toString('utf8').includes('!`'))
+record(marks.length === 0 ? 'PASS' : 'FAIL', 'no skill runs a command when it loads', marks.map((e) => e.name).join(', '))
 
 // ─── Copy rules: words the plugin's text never uses ─────────────────────────
 
