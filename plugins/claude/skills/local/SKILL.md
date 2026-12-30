@@ -51,7 +51,7 @@ server, the packs from the person's licence, the files from `pwf`.**
 | What to look at after a build, or what a finding code means | `guide_check {stage: "first" \| "change" \| "behaviour"}` or `guide_check {code}` |
 
 Use `project_seed` = a stable id for this project (the folder name), the same
-on every call. Pass the owner's real brand cues as `brief`. Guide gives
+on every call. Give the owner's real brand cues as `brief`. Guide gives
 structure and options: replace every sample word with the owner's own, and
 let `pwf_validate` and the screenshots, not Guide, decide whether a page is
 done. If Guide says it has nothing on a question, say so and decide with the
@@ -78,7 +78,7 @@ props and knowledge; you choose the look yourself.
 
 | Step | Tool |
 |---|---|
-| New app, on the foundation that ships with `pwf` (pass `foundation` only for another one) | `pwf_create_app {projectDir, foundation?}` |
+| New app, on the foundation that ships with `pwf` (set `foundation` only for another one) | `pwf_create_app {projectDir, foundation?}` |
 | What the folder holds, and the blocks and props the packs offer (call before writing a page) | `pwf_describe_project {projectDir}` |
 | One block in full: every prop's schema and default, the words it reads of the app's messages and when, and its knowledge (what it composes with, what not to do) — call before placing a block you have not used | `pwf_describe_block {projectDir, type}` |
 | Install another pack: a `.pwpack` file or folder, or a licensed pack id such as `@pwpack/phiwebs/widgets` (signed in) | `pwf_add_pack {projectDir, pack}` |
@@ -93,7 +93,7 @@ props and knowledge; you choose the look yourself.
 with your file tools. The app writes every word, and `pwf_validate` reports
 any missing text by code.
 
-Each finding has a number and a name (`PWF1201 MESSAGES_MISSING`). Pass either
+Each finding has a number and a name (`PWF1201 MESSAGES_MISSING`). Give either
 to `guide_check {code}` for the fix. Before placing a block, set the words
 `pwf_describe_block` lists for it (`Words the app must set`), so
 `MESSAGES_MISSING` does not come back after the first check.
@@ -116,7 +116,8 @@ Findings new in 5.3.0 that an older page can hit:
 
 New in 5.4.0, an error: `PWF1307 PLAN_FRAME_ANCESTORS_INVALID` (an entry of
 `frameAncestors` in `app/plan.json`, the sites that may show the app in a
-frame, is not an exact `https` origin such as `https://hub.example.com`).
+frame, is not an exact origin: `https`, a lower-case host and an optional
+port, with no path and no wildcard).
 Without the list no site may frame a built app.
 
 New in 5.3.2, both warnings: `PWF6115 EXPRESSION_NAME_UNKNOWN` (a `{{…}}`
