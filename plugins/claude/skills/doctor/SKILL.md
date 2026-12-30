@@ -19,10 +19,10 @@ probe, carry on past a failure, and report each.
    or later (`node --version`) and npm access the first time. Restart Claude
    after fixing that.
 2. **CLI version** (where there is a shell): run `pwf --version`, or
-   `npx -y @pwfabric/cli@5.4.0 --version` when `pwf` is not installed. The
+   `npx -y @pwfabric/cli@5.5.0 --version` when `pwf` is not installed. The
    plugin's server uses the version pinned in `.mcp.json`. An installed `pwf`
    of another major (4.x) is a `!`: it does not build the 5.0 apps the server
-   makes. The fix is `npm i -g @pwfabric/cli@5.4.0`.
+   makes. The fix is `npm i -g @pwfabric/cli@5.5.0`.
 3. **Signed in.** Run `pwf whoami` (or the `npx` form). It prints the e-mail
    and organisation, or exits 1 when nobody is signed in. Report **signed in
    as ... (organisation)** or **not signed in**. Not being signed in is a `!`
