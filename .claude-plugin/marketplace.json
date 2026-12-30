@@ -10,7 +10,7 @@
       "name": "phiwebs",
       "displayName": "PhiWebs",
       "source": "./",
-      "description": "The subscriber's door to PhiWebs packs and Guide. Installs licensed packs into your apps (pwf add, outdated, update, licence verify), gives Claude the Guide knowledge service for design and block decisions, and works with the PWFabric CLI on your disk, with skills, a pack reviewer and a health check.",
+      "description": "Build web apps on your own computer with PWFabric. Claude creates, checks and builds the app with the PWFabric command line, and asks PhiWebs Guide for worked parts such as booking, orders and approvals. Includes skills for apps, blocks and licensed packs, a pack reviewer and a setup check.",
       "category": "development",
       "tags": [
         "phiwebs",
