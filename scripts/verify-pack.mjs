@@ -360,6 +360,10 @@ record(untidy.size === 0 ? 'PASS' : 'FAIL', 'front matter is plain lines', [...u
 // loads. The plugin has none, so the pair is not written for anything else.
 const marks = entries.filter((e) => /^(skills|agents|commands)\/.+\.md$/.test(e.name) && e.data.toString('utf8').includes('!`'))
 record(marks.length === 0 ? 'PASS' : 'FAIL', 'no skill runs a command when it loads', marks.map((e) => e.name).join(', '))
+// The directory reads an address in a skill as a place data is sent to, so a
+// skill writes no made-up one.
+const samples = entries.filter((e) => /^(skills|agents|commands)\/.+\.md$/.test(e.name) && /https?:\/\/[\w.-]*example\.(com|org|net)/i.test(e.data.toString('utf8')))
+record(samples.length === 0 ? 'PASS' : 'FAIL', 'no sample address in a skill or agent', samples.map((e) => e.name).join(', '))
 
 // ─── Copy rules: words the plugin's text never uses ─────────────────────────
 
